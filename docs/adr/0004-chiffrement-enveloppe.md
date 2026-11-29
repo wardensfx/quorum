@@ -11,6 +11,8 @@
   une DEK par couple **(membre, réunion)** pour les données du membre, et une DEK
   **(organisation, réunion)** — la « clé de la réunion » — pour les annexes nominatives du PV
   (émargement, procurations). Le PV en clair se limite aux mentions légalement nécessaires.
+  Hors réunion (chaîne `org:` : adhésion, coordonnées), une DEK **(membre, organisation)** ;
+  les lignes sans membre (publication d'un RuleSet) utilisent la clé d'organisation.
 - Chaque valeur chiffrée porte sa version de clé ; rotation par re-chiffrement en tâche de fond.
 - **Index aveugle** (HMAC-SHA-256 avec clé dédiée) pour les recherches exactes (e-mail du lien magique).
   La clé d'index est propre à chaque organisation, dérivée de la KEK par HKDF-SHA-256 avec une
@@ -24,13 +26,15 @@
 - Liste des colonnes sensibles déclarée dans le profil de scellement et de chiffrement versionné.
 
 Décisions du 2026-11-29 (granularité des DEK, clé de la réunion, index aveugle, effacement et
-sauvegardes), sans changement de statut de cet ADR.
+sauvegardes, DEK hors réunion), sans changement de statut de cet ADR.
 
 ```mermaid
 flowchart TD
   KEK[KEK, secret Docker] --> ORG[Clé d'organisation, versionnée]
   KEK -. HKDF .-> IDX[Clé d'index aveugle de l'organisation]
   ORG --> DM[DEK membre, réunion]
+  ORG --> DO[DEK membre, organisation : chaîne org]
+  DO --> V
   ORG --> DR[DEK organisation, réunion : annexes du PV]
   DM --> V[Colonnes sensibles et sels d'engagement]
   DR --> AN[Annexes nominatives]
