@@ -1,0 +1,19 @@
+{
+  "spec": "docs/spec/seal-format.md (profil v1, release candidate)",
+  "generator": "tools/vectors/gen_seal_v1.py",
+  "object": "prev_0 (\u00a76)",
+  "cases": [
+    {
+      "chain_id": "org:7d3c9f0a-1b2e-4c5d-8e6f-0a1b2c3d4e5f",
+      "prev_0": "ce5f85bffd0490ab5e2ac5d255e84d9cec5b752664f10fbd18d1f2ed8f3f74b6"
+    },
+    {
+      "chain_id": "meeting:2b8e6c4a-9d1f-4e3b-a5c7-6d8e9f0a1b2c",
+      "prev_0": "2a60faa6c05223b7a433d1ad5fc155e6af18ff240c447d2bb28be049efa782d0"
+    },
+    {
+      "chain_id": "ballots:c4f1a2b3-d5e6-4f70-8192-a3b4c5d6e7f8",
+      "prev_0": "565d3acd810de77e7f4daf453bfefae5a0a7243f9eda98f5d0098b3bb514be4b"
+    }
+  ]
+}
