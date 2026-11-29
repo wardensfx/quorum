@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Contributeurs et contributrices de Quorum
+# SPDX-License-Identifier: AGPL-3.0-or-later
+**/node_modules
+**/build
+**/.svelte-kit
+.git
+reports
+coverage
+secrets
+.stryker-tmp
