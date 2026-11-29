@@ -1,0 +1,129 @@
+{
+  "spec": "docs/spec/seal-format.md (profil v1, release candidate)",
+  "generator": "tools/vectors/gen_seal_v1.py",
+  "object": "canon(x) valides (\u00a72)",
+  "cases": [
+    {
+      "name": "objet vide",
+      "input": {},
+      "canon_utf8": "{}",
+      "canon_hex": "7b7d",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "tableau vide",
+      "input": [],
+      "canon_utf8": "[]",
+      "canon_hex": "5b5d",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "cha\u00eene vide",
+      "input": "",
+      "canon_utf8": "\"\"",
+      "canon_hex": "2222",
+      "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    {
+      "name": "litt\u00e9raux",
+      "input": [
+        null,
+        true,
+        false
+      ],
+      "canon_utf8": "[null,true,false]",
+      "canon_hex": "5b6e756c6c2c747275652c66616c73655d",
+      "sha256": "37257214f22b92121c5ff4d7e29ed2d31b3f1129ee698e96e581ec05cb2e3cf7"
+    },
+    {
+      "name": "entiers limites",
+      "input": [
+        0,
+        -1,
+        1,
+        9007199254740991,
+        -9007199254740991
+      ],
+      "canon_utf8": "[0,-1,1,9007199254740991,-9007199254740991]",
+      "canon_hex": "5b302c2d312c312c393030373139393235343734303939312c2d393030373139393235343734303939315d",
+      "sha256": "3b00efdcc5873e0489c35510830ca26ec1f66a3a7e81ea23b099b1269c7de798"
+    },
+    {
+      "name": "ordre des noms",
+      "input": {
+        "b": 1,
+        "a_b": 2,
+        "a0": 3,
+        "aa": 4,
+        "a": 5,
+        "z9": 6
+      },
+      "canon_utf8": "{\"a\":5,\"a0\":3,\"a_b\":2,\"aa\":4,\"b\":1,\"z9\":6}",
+      "canon_hex": "7b2261223a352c226130223a332c22615f62223a322c226161223a342c2262223a312c227a39223a367d",
+      "sha256": "29d4823a91f0c1a14a64916834404e7ca0c6778e96719a3a69e80e5a2e89e1cd"
+    },
+    {
+      "name": "imbrication",
+      "input": {
+        "z": {
+          "y": [
+            {
+              "b": [],
+              "a": {}
+            }
+          ]
+        },
+        "a": [
+          [
+            []
+          ]
+        ]
+      },
+      "canon_utf8": "{\"a\":[[[]]],\"z\":{\"y\":[{\"a\":{},\"b\":[]}]}}",
+      "canon_hex": "7b2261223a5b5b5b5d5d5d2c227a223a7b2279223a5b7b2261223a7b7d2c2262223a5b5d7d5d7d7d",
+      "sha256": "1e46921673a660de05c79d55a048f404d6d7fee3454d6b9a3696166adba82dca"
+    },
+    {
+      "name": "\u00e9chappements de contr\u00f4le",
+      "input": "\u0000\u0001\b\t\n\u000b\f\r\u001f\u007f",
+      "canon_utf8": "\"\\u0000\\u0001\\b\\t\\n\\u000b\\f\\r\\u001f\u007f\"",
+      "canon_hex": "225c75303030305c75303030315c625c745c6e5c75303030625c665c725c75303031667f22",
+      "sha256": "c8015512e601fca1e65103849867267aab513aa955f5cd91436c1242c9bed6e0"
+    },
+    {
+      "name": "guillemet, barre oblique inverse, barre oblique",
+      "input": "\"\\/",
+      "canon_utf8": "\"\\\"\\\\/\"",
+      "canon_hex": "225c225c5c2f22",
+      "sha256": "106814b96b4576ad5efb709458f6a5e1d0b0653cf234738e0ccc6c435bdef084"
+    },
+    {
+      "name": "U+2028 et U+2029 restent litt\u00e9raux",
+      "input": "a\u2028b\u2029c",
+      "canon_utf8": "\"a\u2028b\u2029c\"",
+      "canon_hex": "2261e280a862e280a96322",
+      "sha256": "18c6bee2c10cadf5dec772e4b216f9060a21814a302ce989e183178afcf43e1a"
+    },
+    {
+      "name": "hors BMP",
+      "input": "vote \ud83d\uddf3\ufe0f \ud83d\ude00",
+      "canon_utf8": "\"vote \ud83d\uddf3\ufe0f \ud83d\ude00\"",
+      "canon_hex": "22766f746520f09f97b3efb88f20f09f988022",
+      "sha256": "83972177ce97b1e36668cd4f1a09b846a9a6241d4b368adb23c4c592e9294ebe"
+    },
+    {
+      "name": "NFC compos\u00e9",
+      "input": "H\u00e9l\u00e8ne \u0152 \u00df",
+      "canon_utf8": "\"H\u00e9l\u00e8ne \u0152 \u00df\"",
+      "canon_hex": "2248c3a96cc3a86e6520c59220c39f22",
+      "sha256": "34ba6e55ef6819eadf32605475ff06b135e35178758959f0182ae29ee7b2b032"
+    },
+    {
+      "name": "CJK et arabe",
+      "input": "\u4f1a\u8b70 \u0627\u062c\u062a\u0645\u0627\u0639",
+      "canon_utf8": "\"\u4f1a\u8b70 \u0627\u062c\u062a\u0645\u0627\u0639\"",
+      "canon_hex": "22e4bc9ae8adb020d8a7d8acd8aad985d8a7d8b922",
+      "sha256": "15c698496c54b7a7abeba6ad787678b50369e3d0660bf17f3ba5cdb1f8a9c316"
+    }
+  ]
+}

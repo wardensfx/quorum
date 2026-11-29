@@ -1,0 +1,46 @@
+{
+  "spec": "docs/spec/seal-format.md (profil v1, release candidate)",
+  "generator": "tools/vectors/gen_seal_v1.py",
+  "object": "commit_n (\u00a76)",
+  "cases": [
+    {
+      "name": "une colonne",
+      "salt": "000102030405060708090a0b0c0d0e0f",
+      "sensitive": {
+        "full_name": "H\u00e9l\u00e8ne Dupont"
+      },
+      "preimage_hex": "71756f72756d2e636f6d6d69742e763100000102030405060708090a0b0c0d0e0f7b2266756c6c5f6e616d65223a2248c3a96cc3a86e65204475706f6e74227d",
+      "commit": "466c607590dd35649a64fd4818079eadda48f34402cba2da2a464be454ac4ed0"
+    },
+    {
+      "name": "plusieurs colonnes, ordre des noms",
+      "salt": "ffeeddccbbaa99887766554433221100",
+      "sensitive": {
+        "vote_instructions": "Pour la r\u00e9solution 3",
+        "email": "helene@example.org",
+        "full_name": "H\u00e9l\u00e8ne Dupont"
+      },
+      "preimage_hex": "71756f72756d2e636f6d6d69742e763100ffeeddccbbaa998877665544332211007b22656d61696c223a2268656c656e65406578616d706c652e6f7267222c2266756c6c5f6e616d65223a2248c3a96cc3a86e65204475706f6e74222c22766f74655f696e737472756374696f6e73223a22506f7572206c612072c3a9736f6c7574696f6e2033227d",
+      "commit": "36bbcf485634c36e9f4848423c5ad35e4c5fe5a578b9b7c0df61a270d41a703b"
+    },
+    {
+      "name": "valeur null et cha\u00eene vide",
+      "salt": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "sensitive": {
+        "note": null,
+        "phone": ""
+      },
+      "preimage_hex": "71756f72756d2e636f6d6d69742e763100a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a57b226e6f7465223a6e756c6c2c2270686f6e65223a22227d",
+      "commit": "f556cadf48b077a46bf23ba8c1900810222e9e80f18a722e0b624915636ecde8"
+    },
+    {
+      "name": "m\u00eame valeur, autre sel",
+      "salt": "000102030405060708090a0b0c0d0e10",
+      "sensitive": {
+        "full_name": "H\u00e9l\u00e8ne Dupont"
+      },
+      "preimage_hex": "71756f72756d2e636f6d6d69742e763100000102030405060708090a0b0c0d0e107b2266756c6c5f6e616d65223a2248c3a96cc3a86e65204475706f6e74227d",
+      "commit": "e42715bb54962ba69fd704e40204944d3dd8a136cd3b809bf60be1ddc5e28333"
+    }
+  ]
+}
