@@ -1,6 +1,6 @@
 # ADR-0009 — Framework web : SvelteKit
 
-- Statut : proposed
+- Statut : accepted
 - Date : 2026-11-29
 - Exigences liées : REQ-OPS-001, REQ-UX-001, REQ-UX-002, REQ-UX-003
 
