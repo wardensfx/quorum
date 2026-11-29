@@ -14,7 +14,7 @@
 
 - Fusion en **squash** uniquement ; le **titre de la PR** devient le commit sur `main`.
 - Titre au format [Conventional Commits](https://www.conventionalcommits.org/fr/) (vérifié en CI) :
-  `feat(proxy): refuser une procuration au-delà du plafond (REQ-LEG-012)`.
+  `feat(proxy): refuser une procuration au-delà du plafond (REQ-LEG-006)`.
 - Types : `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `perf`, `sec`, `req` (changement d'exigence).
 - `!` ou `BREAKING CHANGE:` pour toute rupture, **y compris du format d'export ou de scellement**.
 - Chaque commit porte `Signed-off-by:` (DCO). Les commits signés (GPG/SSH) sont exigés sur `main`.
@@ -29,7 +29,7 @@ la configuration d'administration n'est pas versionnée ici. Règles en vigueur 
 - Checks requis, branche à jour avec `main` : `test`, `traceability`, `reuse`, `security`, `pr-title`, `pr-hygiene`
 - Conversations résolues avant fusion
 - Approbations : **0 tant qu'il n'y a qu'une seule personne mainteneuse** (les checks restent bloquants),
-  puis 1, avec relecture CODEOWNERS obligatoire sur les chemins critiques
+  puis 1 ; sur les chemins critiques (CODEOWNERS), 2 dont la personne référente du domaine
 - Commits signés exigés dès que la signature est configurée chez les personnes mainteneuses
 - Pas de file de fusion : indisponible sur un dépôt de compte personnel ; à activer si le dépôt passe dans une organisation
 

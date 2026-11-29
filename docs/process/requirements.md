@@ -6,13 +6,13 @@ Un fichier par exigence dans `docs/requirements/`, nommé d'après son identifia
 
 ```markdown
 ---
-id: REQ-LEG-012
-title: Plafond de procurations par mandataire
+id: REQ-LEG-006
+title: Procuration : plafond et éligibilité
 level: MUST            # MUST | SHOULD | MAY
 status: accepted       # proposed | accepted | superseded
 implemented: false     # passe à true quand le code et les tests sont fusionnés
-source: Statuts ; Code civil art. 1984
-adr: [ADR-0004]
+source: Statuts
+adr: [ADR-0002]
 superseded_by: null
 acceptance: [AC1, AC2]
 ---
@@ -39,4 +39,6 @@ Familles : `LEG` (droit associatif, preuve), `RGPD`, `SEC` (sécurité, scelleme
 ## Changer une exigence
 
 PR de type `req(...)`, modèle d'issue « Changement d'exigence », justification (source juridique,
-retour d'usage), impact sur les tests existants. Deux approbations dont la personne référente du domaine.
+retour d'usage), impact sur les tests existants. Approbation de la personne référente du domaine
+(tant qu'il n'y a qu'une seule personne mainteneuse : sa relecture, avec les checks CI bloquants ;
+voir [branching-and-prs.md](branching-and-prs.md#protection-de-main)).

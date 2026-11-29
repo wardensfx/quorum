@@ -10,7 +10,6 @@
     "test": "node --test 'tools/**/*.test.mjs'",
     "trace": "node tools/traceability/check.mjs",
     "trace:strict": "node tools/traceability/check.mjs --strict --base origin/main",
-    "trace:matrix": "node tools/traceability/check.mjs --matrix reports/traceability.md",
-    "test:tools": "node --test 'tools/**/*.test.mjs'"
+    "trace:matrix": "node tools/traceability/check.mjs --matrix reports/traceability.md"
   }
 }

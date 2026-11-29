@@ -35,7 +35,9 @@ Lisez ces documents avant votre première PR :
 ## Ce qui demande une relecture renforcée
 
 Voir [`CODEOWNERS`](.github/CODEOWNERS) : exigences, scellement, cryptographie, migrations de base
-de données, vecteurs de test et spécification. Deux approbations, dont une personne référente du domaine.
+de données, vecteurs de test et spécification. Cible : deux approbations, dont une personne référente du domaine.
+Tant qu'il n'y a qu'une seule personne mainteneuse, aucune approbation n'est exigée et les checks CI restent bloquants
+(voir [Protection de `main`](docs/process/branching-and-prs.md#protection-de-main)).
 
 ## Code de conduite
 
