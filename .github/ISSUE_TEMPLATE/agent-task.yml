@@ -8,7 +8,7 @@ body:
     validations: { required: true }
   - type: input
     id: reqs
-    attributes: { label: Exigences visées, placeholder: "REQ-LEG-012 (AC1, AC2)" }
+    attributes: { label: Exigences visées, placeholder: "REQ-LEG-006 (AC1, AC2)" }
     validations: { required: true }
   - type: textarea
     id: acceptance
