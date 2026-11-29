@@ -24,9 +24,15 @@ CMD ["node", "build"]
 
 FROM base AS worker
 ENV NODE_ENV=production QUORUM_WORKER_BATTEMENT=/tmp/quorum-worker-battement
-COPY packages/worker/package.json ./package.json
-COPY packages/worker/src ./src
-COPY packages/worker/bin ./bin
+# Le worker s'exécute en TypeScript natif : il garde la disposition des workspaces pour résoudre
+# @quorum/crypto (lien node_modules vers packages/crypto, hors node_modules une fois résolu).
+RUN mkdir -p node_modules/@quorum && ln -s ../../packages/crypto node_modules/@quorum/crypto
+COPY packages/crypto/package.json ./packages/crypto/package.json
+COPY packages/crypto/src ./packages/crypto/src
+COPY packages/worker/package.json ./packages/worker/package.json
+COPY packages/worker/src ./packages/worker/src
+COPY packages/worker/bin ./packages/worker/bin
+WORKDIR /app/packages/worker
 USER node
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
   CMD ["node", "bin/healthcheck.ts"]
