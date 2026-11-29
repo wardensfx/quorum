@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: Contributeurs et contributrices de Quorum
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Pile de déploiement (REQ-OPS-001, ADR-0001). Démarrage : ./docker/install.sh
+name: quorum
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      QUORUM_DOMAINE: ${QUORUM_DOMAINE:-localhost}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  app:
+    build: { context: ., dockerfile: docker/Dockerfile, target: app }
+    image: quorum-app:local
+    restart: unless-stopped
+    environment:
+      ORIGIN: https://${QUORUM_DOMAINE:-localhost}
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: quorum
+      POSTGRES_DB: quorum
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    build: { context: ., dockerfile: docker/Dockerfile, target: worker }
+    image: quorum-worker:local
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: quorum
+      POSTGRES_DB: quorum
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: quorum
+      POSTGRES_DB: quorum
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quorum -d quorum"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backup:
+    build: { context: docker/backup }
+    image: quorum-backup:local
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: quorum
+      PGDATABASE: quorum
+      QUORUM_BACKUP_INTERVALLE: ${QUORUM_BACKUP_INTERVALLE:-86400}
+    secrets: [postgres_password, restic_password]
+    volumes:
+      - backups:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  restic_password:
+    file: ./secrets/restic_password
+
+volumes:
+  caddy-data:
+  caddy-config:
+  postgres-data:
+  backups:

@@ -4,7 +4,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', 'reports/**'] },
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/build/**', '**/.svelte-kit/**', '**/coverage/**', 'reports/**'] },
   {
     files: ['packages/**/*.ts'],
     extends: [tseslint.configs.strict],

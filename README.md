@@ -27,6 +27,34 @@ compatible avec n'importe quel outil de visio ou de présentation.
 Le dépôt suit la spécification [REUSE](https://reuse.software) (voir [`REUSE.toml`](REUSE.toml)).
 Choix motivés dans [ADR-0008](docs/adr/0008-licences.md).
 
+## Installer (docker compose)
+
+Prérequis : Docker avec le plugin compose, un shell POSIX (sous Windows : Git Bash ou WSL).
+
+```sh
+./docker/install.sh
+```
+
+Cette commande unique génère les secrets absents dans `secrets/`, construit les images et démarre
+la pile, puis attend que tous les services soient sains : `caddy` (proxy TLS), `app` (SvelteKit),
+`worker`, `postgres` et `backup` (pg_dump vers un dépôt restic chiffré). L'application répond sur
+`https://localhost` (certificat de l'autorité interne de Caddy). Pour un vrai domaine :
+`QUORUM_DOMAINE=ag.example.org ./docker/install.sh`.
+
+```mermaid
+flowchart LR
+  N[Navigateur] -->|HTTPS| C[caddy]
+  C --> A[app]
+  A --> P[(postgres)]
+  W[worker] --> P
+  B[backup] -->|pg_dump| P
+  B --> R[(dépôt restic chiffré)]
+```
+
+Les secrets (`secrets/postgres_password`, `secrets/restic_password`) sont montés comme secrets
+Docker, jamais passés en variables d'environnement. **Conservez `secrets/restic_password` hors du
+serveur** : sans lui, les sauvegardes sont illisibles.
+
 ## Vérifier la traçabilité des exigences
 
 ```sh

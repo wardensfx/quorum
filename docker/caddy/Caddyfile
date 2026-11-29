@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Contributeurs et contributrices de Quorum
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Proxy TLS. Avec un vrai nom de domaine (QUORUM_DOMAINE), Caddy obtient un certificat
+# automatiquement ; sur localhost, il utilise son autorité interne.
+{$QUORUM_DOMAINE:localhost} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
