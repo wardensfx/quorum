@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Point d'entrée du conteneur worker.
-import { demarrerWorker } from '../src/index.ts';
+import { chargerClesOuQuitter, demarrerWorker } from '../src/index.ts';
+
+// Refus de démarrer si les clés manquent ou passent par l'environnement (REQ-SEC-005).
+chargerClesOuQuitter();
 
 const fichierBattement = process.env['QUORUM_WORKER_BATTEMENT'] ?? '/tmp/quorum-worker-battement';
 const arreter = demarrerWorker({ fichierBattement, intervalleMs: 10_000 });

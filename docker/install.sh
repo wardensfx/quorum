@@ -9,7 +9,8 @@ cd "$(dirname "$0")/.."
 
 mkdir -p secrets
 chmod 700 secrets
-for secret in postgres_password restic_password; do
+# quorum_kek : clé maître de chiffrement (32 octets en hexadécimal), à mettre sous séquestre (REQ-OPS-002).
+for secret in postgres_password restic_password quorum_kek; do
   if [ ! -s "secrets/$secret" ]; then
     od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > "secrets/$secret"
     # Lisible dans le conteneur par l'utilisateur non root du service (montage en lecture seule) ;
