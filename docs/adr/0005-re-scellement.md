@@ -20,6 +20,14 @@ durée ; NF Z42-013 et ETSI EN 319 102 : migrations et ré-horodatage tracés). 
    anciennes empreintes conservées.
 5. Information des membres, publication de la nouvelle clé publique, révocation datée de l'ancienne.
 
+## Révocation d'une clé d'ancrage (complément du 2026-11-29)
+
+La clé racine hors ligne (ADR-0003) signe une révocation datée de la clé d'ancrage en ligne
+compromise, publiée sur le site et incluse dans les exports suivants. Une nouvelle clé d'ancrage est
+certifiée. Les ancrages antérieurs à la date présumée de compromission restent valides ; les
+suivants relèvent de la qualification « à confirmer » ci-dessus. La compromission de la clé racine
+impose une nouvelle clé racine, publiée par un canal distinct, et un re-scellement complet.
+
 ## Conséquences
 
 Plus les racines sont recopiées hors du système (PV, comptes rendus), plus la zone « à confirmer » est courte.

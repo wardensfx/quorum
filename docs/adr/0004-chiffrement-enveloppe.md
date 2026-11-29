@@ -7,11 +7,34 @@
 ## Décision
 
 - **AES-256-GCM**, nonce aléatoire de 96 bits, données associées `table|colonne|row_id|key_version`.
-- Hiérarchie : **KEK** (secret Docker) → clés d'organisation → **clé de données par membre** (DEK).
+- Hiérarchie : **KEK** (secret Docker) → clés d'organisation → **clés de données** (DEK) :
+  une DEK par couple **(membre, réunion)** pour les données du membre, et une DEK
+  **(organisation, réunion)** — la « clé de la réunion » — pour les annexes nominatives du PV
+  (émargement, procurations). Le PV en clair se limite aux mentions légalement nécessaires.
 - Chaque valeur chiffrée porte sa version de clé ; rotation par re-chiffrement en tâche de fond.
 - **Index aveugle** (HMAC-SHA-256 avec clé dédiée) pour les recherches exactes (e-mail du lien magique).
-- Effacement RGPD par **destruction de la DEK** du membre.
+  La clé d'index est propre à chaque organisation, dérivée de la KEK par HKDF-SHA-256 avec une
+  information de contexte dédiée. L'index est stocké **hors du journal en ajout seul**, dans une table
+  modifiable, et **supprimé à l'effacement du membre** : sinon, tester une adresse suffirait à savoir
+  qu'une personne a été membre.
+- Effacement RGPD par **destruction des DEK** : à l'échéance de conservation d'une réunion, ses DEK
+  sont détruites, sans toucher aux autres réunions du membre. L'effacement est effectif au plus tard
+  à l'expiration des sauvegardes qui contiennent encore ces clés ; la durée de conservation des
+  sauvegardes est documentée.
 - Liste des colonnes sensibles déclarée dans le profil de scellement et de chiffrement versionné.
+
+Décisions du 2026-11-29 (granularité des DEK, clé de la réunion, index aveugle, effacement et
+sauvegardes), sans changement de statut de cet ADR.
+
+```mermaid
+flowchart TD
+  KEK[KEK, secret Docker] --> ORG[Clé d'organisation, versionnée]
+  KEK -. HKDF .-> IDX[Clé d'index aveugle de l'organisation]
+  ORG --> DM[DEK membre, réunion]
+  ORG --> DR[DEK organisation, réunion : annexes du PV]
+  DM --> V[Colonnes sensibles et sels d'engagement]
+  DR --> AN[Annexes nominatives]
+```
 
 ## Conséquences
 

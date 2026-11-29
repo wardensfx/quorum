@@ -27,6 +27,30 @@ ancre_t  = Ed25519( racine de Merkle des seal ) + jeton RFC 3161 d'une autorité
 - Ancrages à chaque clôture et périodiquement ; racine inscrite dans le PV et le compte rendu envoyé aux membres.
 - Format détaillé : `docs/spec/seal-format.md` ; vecteurs : `test-vectors/`.
 
+## Compléments du 2026-11-29
+
+Décisions de la personne mainteneuse, sans changement de statut de cet ADR :
+
+- **Horodatage** : l'autorité d'horodatage est appelée à travers un port remplaçable. En M0, FreeTSA ;
+  une autorité qualifiée eIDAS sera retenue avant la v1.0.
+- **Deux ancrages à la clôture**, dans cet ordre : l'ancrage de séance, dont la racine est inscrite au PV,
+  puis l'ancrage de l'archive finale, qui couvre le PV scellé.
+- **Clés d'ancrage** : une **clé racine Ed25519 conservée hors ligne**, dont la clé publique est publiée
+  sur le site du projet, certifie une **clé d'ancrage en ligne** à durée de validité limitée (un an au plus),
+  qui signe les ancrages automatiques. L'export contient les clés publiques, les certificats de délégation
+  et les révocations. La révocation d'une clé d'ancrage suit l'ADR-0005.
+
+```mermaid
+flowchart LR
+  R[Clé racine Ed25519, hors ligne] -->|certifie, 1 an max| K[Clé d'ancrage en ligne]
+  K -->|signe| A1[Ancrage de séance]
+  A1 -->|racine inscrite au| PV[PV]
+  PV --> A2[Ancrage de l'archive finale]
+  K -->|signe| A2
+  T[Autorité d'horodatage, port remplaçable] -->|jeton RFC 3161| A1
+  T -->|jeton RFC 3161| A2
+```
+
 ## Alternatives écartées
 
 - HMAC : voir contexte.
