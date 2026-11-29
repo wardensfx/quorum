@@ -55,3 +55,17 @@ test('un co-auteur humain dont le nom contient « ai » est accepté', () => {
   assert.equal(r.status, 0, r.stdout);
   assert.doesNotMatch(r.stderr, /unbound variable/);
 });
+
+test('le commit de fusion synthétique créé par GitHub pour une PR est ignoré', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'commits-'));
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@example.org', ...a], { cwd: dir, stdio: 'ignore' });
+  git('init', '-q', '-b', 'main');
+  git('commit', '-q', '--allow-empty', '-m', 'base');
+  git('checkout', '-q', '-b', 'pr');
+  git('commit', '-q', '--allow-empty', '-m', 'feat: x\n\nSigned-off-by: T <t@example.org>');
+  git('checkout', '-q', 'main');
+  git('commit', '-q', '--allow-empty', '-m', 'autre\n\nSigned-off-by: T <t@example.org>');
+  git('merge', '-q', '--no-ff', '-m', 'Merge pr into main', 'pr');
+  const r = spawnSync('bash', [script, 'HEAD~1', 'HEAD'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
+});
