@@ -13,11 +13,12 @@ de vérification ; compromission = falsification possible à n'importe quelle da
 
 ```
 commit_n = SHA-256( salt_n ‖ canon(colonnes sensibles en clair) )         salt_n chiffré par la clé du membre
-seal_n   = SHA-256( canon(profile_id, table, row_id, colonnes non sensibles, commit_n) ‖ seal_{n-1} )
-ancre_t  = Ed25519( racine de Merkle des seal ) + jeton RFC 3161 d'une autorité externe
+seal_n   = SHA-256( canon({ profile_id, table, row_id, n, colonnes non sensibles, commit_n, prev: seal_{n-1} }) )
+ancre_t  = Ed25519( canon(ancre : racine de Merkle des seal, chaînes, date, clé) ) + jeton RFC 3161 d'une autorité externe
 ```
 
-- Sérialisation canonique : JSON Canonicalization Scheme (RFC 8785).
+- Sérialisation canonique : JSON Canonicalization Scheme (RFC 8785). L'empreinte précédente est un
+  champ de l'objet canonisé (et non concaténée après lui), pour qu'un seul `canon` décrive tout ce qui est scellé.
 - Chaîne par réunion (et une chaîne d'organisation pour les événements hors réunion) ;
   chaîne séparée pour les bulletins secrets.
 - Le scellement couvre l'**engagement**, pas le texte chiffré : la rotation des clés de chiffrement
