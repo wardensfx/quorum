@@ -10,7 +10,7 @@ id: REQ-LEG-006
 title: Procuration : plafond et éligibilité
 level: MUST            # MUST | SHOULD | MAY
 status: accepted       # proposed | accepted | superseded
-implemented: false     # passe à true quand le code et les tests sont fusionnés
+implemented: false     # passe à true quand le parcours produit complet est prouvé (voir règle 3)
 source: Statuts
 adr: [ADR-0002]
 superseded_by: null
@@ -31,10 +31,13 @@ Familles : `LEG` (droit associatif, preuve), `RGPD`, `SEC` (sécurité, scelleme
 1. **On ne supprime jamais une exigence** : on la passe en `superseded` avec `superseded_by`.
 2. **`implemented: true` est irréversible** sans PR de type `req` approuvée par la personne référente.
    La CI compare avec `main` et bloque toute bascule silencieuse de `true` à `false`.
-3. Une exigence `MUST`, `accepted` et `implemented` doit avoir **chaque critère d'acceptation couvert**
+3. **`implemented: true` seulement quand le parcours produit complet est prouvé**, base de données
+   comprise (décision du 2026-11-29). Une bibliothèque seule (`seal`, `crypto`…), même couverte à
+   100 %, ne bascule aucune exigence.
+4. Une exigence `MUST`, `accepted` et `implemented` doit avoir **chaque critère d'acceptation couvert**
    par au moins un test portant `REQ-XXX-NNN/ACn`. Sinon `--strict` échoue.
-4. Les tests sont détectés dans `packages/**`, `features/**` et `tools/**` (fichiers de test et `.feature`).
-5. La matrice de traçabilité est générée à chaque release et jointe aux artefacts.
+5. Les tests sont détectés dans `packages/**`, `features/**` et `tools/**` (fichiers de test et `.feature`).
+6. La matrice de traçabilité est générée à chaque release et jointe aux artefacts.
 
 ## Changer une exigence
 
