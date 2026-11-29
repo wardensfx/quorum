@@ -25,7 +25,27 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run archi
+      # Couverture bloquante : 100 % lignes/branches sur seal, crypto, rules ; 90 % / 85 % ailleurs.
       - run: npm test
+      # Mutation bloquante sur seal, crypto, rules (score ≥ 85 %).
+      - run: npm run mutation
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: couverture-et-mutation, path: reports/, if-no-files-found: ignore }
+
+  # Mutation du reste du code : score suivi, jamais bloquant (hors checks requis).
+  mutation-suivi:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run mutation:reste
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: mutation-suivi, path: reports/mutation/, if-no-files-found: ignore }
 
   traceability:
     runs-on: ubuntu-latest
