@@ -12,7 +12,7 @@
 ### Ce que ça implique concrètement
 
 - Un bug corrigé commence par un test de non-régression qui le reproduit.
-- Un test nommé d'après une exigence porte son identifiant : `test("REQ-LEG-012/AC1 refuse au-delà du plafond", …)`.
+- Un test nommé d'après une exigence porte son identifiant : `test("REQ-LEG-006/AC1 refuse au-delà du plafond", …)`.
 - Les **tests d'acceptation** (`features/*.feature`, tests `REQ-…`) sont la spécification vivante :
   on ne les affaiblit pas pour faire passer du code. Les modifier relève d'un changement d'exigence (CODEOWNERS).
 - **Interdits** : `skip`/`only` commités, assertions vides, snapshots régénérés sans relecture,
@@ -44,7 +44,7 @@ La couverture n'est pas un objectif, c'est un **filet** : 100 % sur le critique 
 
 - TypeScript `strict`, aucun `any` non justifié (`// eslint-disable-next-line` + raison).
 - Architecture hexagonale : domaine pur, adaptateurs aux bords. Règles vérifiées par dependency-cruiser
-  (ex. : `packages/ballot-secret` ne peut pas importer `packages/members`).
+  (ex. : `packages/ballot-secret` ne peut pas importer le module des membres de `packages/core`).
 - Aucune donnée sensible dans les logs (règle de lint dédiée).
 - En-têtes SPDX ou couverture par `REUSE.toml` (vérifié par `reuse lint`).
 

@@ -1,7 +1,8 @@
 # Propriétaires par défaut
 *                         @wardensfx
 
-# Chemins critiques : 2 approbations exigées par la protection de branche.
+# Chemins critiques : cible de 2 approbations dont la personne référente ; 0 exigée tant qu'il n'y a
+# qu'une seule personne mainteneuse (voir docs/process/branching-and-prs.md).
 # Remplacer par des équipes (@org/juridique, @org/crypto, @org/ux) dès qu'elles existent.
 /docs/requirements/       @wardensfx
 /docs/spec/               @wardensfx
