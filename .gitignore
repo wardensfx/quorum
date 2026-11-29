@@ -12,3 +12,4 @@ secrets/
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+.stryker-tmp/
