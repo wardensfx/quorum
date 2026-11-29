@@ -4,12 +4,29 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
-    "test": "node --test 'tools/**/*.test.mjs'",
+    "test": "npm run test:tools && npm run test:packages",
+    "test:tools": "node --test \"tools/**/*.test.mjs\"",
+    "test:packages": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "archi": "depcruise packages",
+    "licenses": "node tools/licenses/check.mjs",
     "trace": "node tools/traceability/check.mjs",
     "trace:strict": "node tools/traceability/check.mjs --strict --base origin/main",
     "trace:matrix": "node tools/traceability/check.mjs --matrix reports/traceability.md"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   }
 }
