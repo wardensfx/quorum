@@ -133,25 +133,33 @@ Voir les ADR dans `docs/adr/`. Résumé :
   secrets Docker. Framework web **SvelteKit** — ADR-0009 `accepted`.
 - **Tables juridiques en ajout seul** (privilèges SQL + triggers), corrections par événements
   compensatoires ; **RuleSet versionné immuable**, réunion figée sur une version à la convocation — ADR-0002.
-- **Scellement** (ADR-0003, `proposed`) :
+- **Scellement** (ADR-0003, `proposed` ; format exact : `docs/spec/seal-format.md`, qui fait foi) :
   ```
-  commit_n = SHA-256( salt_n ‖ canon(colonnes sensibles en clair) )      salt_n chiffré par la clé du membre
-  seal_n   = SHA-256( canon(profile_id, table, row_id, colonnes non sensibles, commit_n) ‖ seal_{n-1} )
-  ancre_t  = Ed25519( racine de Merkle ) + jeton d'horodatage RFC 3161 externe, racine inscrite au PV
+  commit_n = SHA-256( DS("quorum.commit.v1") ‖ salt_n ‖ canon(colonnes sensibles) )   salt_n chiffré (ADR-0004)
+  seal_n   = SHA-256( canon({ type: "quorum.seal", profile, row, n, clear, commit, prev: seal_{n-1} }) )
+  ancre    = Ed25519( DS("quorum.sig.v1") ‖ canon(chaînes, racine de Merkle, clé) ) + jeton RFC 3161
   ```
+  L'empreinte précédente est un **champ** de l'objet canonisé, jamais concaténée après lui. La validité
+  d'une ancre se juge au `genTime` de son jeton ; sans jeton, pas de preuve. **Une racine Ed25519 par
+  organisation**, hors ligne, dont l'empreinte est inscrite au PV d'adoption de l'outil ; elle délègue
+  une clé d'ancrage en ligne (JSON signé et horodaté, renouvelé à l'AG). Ancrages à chaque fin de scrutin,
+  pendant la séance, à la clôture (séance puis archive finale) ; racine inscrite au PV. Chaque membre
+  reçoit un reçu (`chain_id`, `n`, `seal_n`, sel). Export non signé. Toute donnée personnelle est une
+  colonne sensible : une colonne en clair est gardée pour toujours.
   Historique de la décision : un HMAC a d'abord été envisagé puis **écarté** (vérification dépendante
   d'un secret, falsification possible si compromis). Sceller l'engagement plutôt que le texte chiffré
   permet la rotation des clés sans re-scellement ; chiffrer le sel empêche de retrouver une valeur par
   essais après effacement.
 - **Chiffrement d'enveloppe** (ADR-0004) : AES-256-GCM, données associées `table|colonne|row_id|key_version`,
-  KEK → clés d'organisation → **clé par membre**, index aveugle pour les recherches, **effacement RGPD
-  par destruction de clé**, séquestre des clés obligatoire.
+  KEK → clés d'organisation → **clés par (membre, réunion)** et (membre, organisation), index aveugle
+  pour les recherches, **effacement RGPD par destruction de clé**, séquestre des clés obligatoire.
 - **Re-scellement** (ADR-0005, `proposed`) : légal s'il **s'ajoute sans remplacer** ; procédure tracée
   (qualification « intègre prouvé » / « à confirmer », double validation, événement `RESEAL`, anciennes
   empreintes conservées). Les racines d'ancrage sont recopiées hors système (PV, comptes rendus) pour
   réduire la zone « à confirmer ».
-- **Vote secret** : bulletins dans une table sans identifiant de votant, chaîne séparée, horodatages
-  arrondis, ordre de stockage non révélateur, émargement au scrutin enregistré ailleurs.
+- **Vote secret** : bulletins dans une table sans identifiant de votant, émargement au scrutin enregistré
+  ailleurs ; à la clôture du scrutin, bulletins mélangés, scellés en un lot dans une chaîne séparée
+  (identifiants UUIDv4, aucun horodatage individuel, aucun reçu de bulletin) et ancrés aussitôt.
 - **Vérificateur indépendant** `verify-cli`, publié séparément.
 
 ## 7. Organisation du projet (décidé)

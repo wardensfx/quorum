@@ -18,15 +18,17 @@ durée ; NF Z42-013 et ETSI EN 319 102 : migrations et ré-horodatage tracés). 
 3. Double validation humaine et décision du CA consignée ; constat d'un commissaire de justice possible.
 4. Événement `RESEAL` signé par la nouvelle clé, horodaté, référençant l'ancienne racine et le rapport ;
    anciennes empreintes conservées.
-5. Information des membres, publication de la nouvelle clé publique, révocation datée de l'ancienne.
+5. Information des membres, nouvelle délégation de clé, révocation datée et horodatée de l'ancienne.
 
 ## Révocation d'une clé d'ancrage (complément du 2026-11-29)
 
-La clé racine hors ligne (ADR-0003) signe une révocation datée de la clé d'ancrage en ligne
-compromise, publiée sur le site et incluse dans les exports suivants. Une nouvelle clé d'ancrage est
-certifiée. Les ancrages antérieurs à la date présumée de compromission restent valides ; les
-suivants relèvent de la qualification « à confirmer » ci-dessus. La compromission de la clé racine
-impose une nouvelle clé racine, publiée par un canal distinct, et un re-scellement complet.
+La clé racine hors ligne de l'organisation (ADR-0003) signe une révocation de la clé d'ancrage en
+ligne compromise, avec sa date présumée de compromission (`compromised_since`), horodatée RFC 3161,
+envoyée aux membres et incluse dans les exports suivants (format : `docs/spec/seal-format.md` §9).
+Une nouvelle clé d'ancrage est certifiée. Les ancrages dont le `genTime` précède la date présumée de
+compromission restent valides ; les suivants relèvent de la qualification « à confirmer » ci-dessus.
+La compromission ou la perte de la clé racine impose l'adoption d'une nouvelle racine par le CA ou l'AG,
+dont l'empreinte est inscrite au PV ; une compromission impose en plus un re-scellement complet.
 
 ## Conséquences
 
