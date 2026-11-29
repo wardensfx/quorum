@@ -1,0 +1,34 @@
+name: Tâche cadrée
+description: Tranche verticale prête à être réalisée (par un humain ou un agent)
+labels: ["type/task"]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: Objectif, description: Comportement attendu, du point de vue de l'utilisateur. }
+    validations: { required: true }
+  - type: input
+    id: reqs
+    attributes: { label: Exigences visées, placeholder: "REQ-LEG-012 (AC1, AC2)" }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Critères d'acceptation à couvrir par des tests }
+    validations: { required: true }
+  - type: textarea
+    id: out
+    attributes: { label: Hors périmètre }
+    validations: { required: true }
+  - type: input
+    id: modules
+    attributes: { label: Modules ou fichiers probablement concernés }
+  - type: dropdown
+    id: size
+    attributes: { label: Taille, options: ["S (< 1/2 journée)", "M (< 2 jours)"] }
+    validations: { required: true }
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risque
+      description: "critical = scellement, crypto, vote secret, migrations : plan validé par un humain avant le code"
+      options: ["risk/low", "risk/critical"]
+    validations: { required: true }

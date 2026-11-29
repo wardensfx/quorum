@@ -1,0 +1,16 @@
+{
+  "name": "quorum",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'tools/**/*.test.mjs'",
+    "trace": "node tools/traceability/check.mjs",
+    "trace:strict": "node tools/traceability/check.mjs --strict --base origin/main",
+    "trace:matrix": "node tools/traceability/check.mjs --matrix reports/traceability.md",
+    "test:tools": "node --test 'tools/**/*.test.mjs'"
+  }
+}

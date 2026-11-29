@@ -1,0 +1,80 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# NB : épingler les actions sur un SHA de commit avant la première release (Renovate s'en chargera).
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+
+  traceability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/traceability/check.mjs --strict --base origin/main --matrix reports/traceability.md
+      - uses: actions/upload-artifact@v4
+        with: { name: traceability-matrix, path: reports/traceability.md }
+
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fsfe/reuse-action@v5
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { pull-requests: read }
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            test
+            docs
+            build
+            ci
+            chore
+            perf
+            sec
+            req
+
+  pr-hygiene:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: DCO (Signed-off-by)
+        run: tools/repo/check-commits.sh "origin/${{ github.base_ref }}" HEAD
+      - name: Taille de la PR
+        run: tools/repo/pr-size.sh "origin/${{ github.base_ref }}" HEAD

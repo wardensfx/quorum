@@ -1,0 +1,19 @@
+name: Anomalie
+description: Un comportement ne correspond pas à ce qui est attendu
+labels: ["type/bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: Ce qui se passe }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Ce qui était attendu (exigence concernée si connue) }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Étapes pour reproduire, description: Sans données personnelles réelles. }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version }

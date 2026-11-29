@@ -1,0 +1,18 @@
+# Propriétaires par défaut
+*                         @wardensfx
+
+# Chemins critiques : 2 approbations exigées par la protection de branche.
+# Remplacer par des équipes (@org/juridique, @org/crypto, @org/ux) dès qu'elles existent.
+/docs/requirements/       @wardensfx
+/docs/spec/               @wardensfx
+/docs/adr/                @wardensfx
+/test-vectors/            @wardensfx
+/features/                @wardensfx
+/packages/seal/           @wardensfx
+/packages/crypto/         @wardensfx
+/packages/ballot-secret/  @wardensfx
+/packages/**/migrations/  @wardensfx
+/LICENSE                  @wardensfx
+/LICENSES/                @wardensfx
+/REUSE.toml               @wardensfx
+/.github/                 @wardensfx

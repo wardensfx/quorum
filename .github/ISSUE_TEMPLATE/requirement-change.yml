@@ -1,0 +1,20 @@
+name: Changement d'exigence
+description: Ajouter, modifier ou remplacer une exigence
+labels: ["type/req", "needs-human"]
+body:
+  - type: input
+    id: req
+    attributes: { label: Exigence concernée (ou « nouvelle »), placeholder: REQ-RGPD-004 }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes: { label: Changement proposé }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Justification et source, description: "Texte légal, recommandation CNIL, norme, retour d'usage…" }
+    validations: { required: true }
+  - type: textarea
+    id: impact
+    attributes: { label: Impact sur les tests, le code et les données existantes }
+    validations: { required: true }

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+reports/
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Configuration locale et personnelle des outils de développement (non versionnée)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
