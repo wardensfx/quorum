@@ -130,7 +130,7 @@ Belenios reste une option d'intégration pour le vote secret.
 Voir les ADR dans `docs/adr/`. Résumé :
 
 - **Monolithe modulaire TypeScript**, PostgreSQL, docker compose (`caddy`, `app`, `worker`, `postgres`, `backup`),
-  secrets Docker. Framework web **ouvert** (SvelteKit ou Next.js) — ADR-0001 `proposed`.
+  secrets Docker. Framework web **SvelteKit** — ADR-0009 `proposed`.
 - **Tables juridiques en ajout seul** (privilèges SQL + triggers), corrections par événements
   compensatoires ; **RuleSet versionné immuable**, réunion figée sur une version à la convocation — ADR-0002.
 - **Scellement** (ADR-0003, `proposed`) :

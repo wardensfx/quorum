@@ -11,7 +11,7 @@ agentique, hébergement auto-géré.
 
 ## Décision
 
-- **TypeScript full-stack** (framework web à trancher entre SvelteKit et Next.js dans un ADR dédié), Node 22 LTS.
+- **TypeScript full-stack** (framework web : SvelteKit, voir ADR-0009), Node 22 LTS.
 - **PostgreSQL 16+** : rôles séparés (`app` en ajout seul sur les tables juridiques, `migrator`, `auditor` en lecture).
 - **Monorepo** npm workspaces : `packages/core`, `rules`, `seal`, `crypto`, `ballot-secret`, `web`, `worker`, `verify-cli`.
 - **Docker compose** : `caddy` (TLS), `app`, `worker`, `postgres`, `backup` (restic) ; secrets Docker.
