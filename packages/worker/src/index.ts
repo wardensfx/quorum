@@ -25,3 +25,5 @@ export function battementRecent(contenu: string, maintenant: Date, maxMs: number
   const age = maintenant.getTime() - instant;
   return age >= 0 && age <= maxMs;
 }
+
+export { chargerClesOuQuitter } from './cles.ts';

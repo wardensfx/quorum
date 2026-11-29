@@ -3,3 +3,5 @@
 
 export { deriverCleIndex, indexAveugle, normaliserEmail } from './index-aveugle.ts';
 export type { CleIndex, IndexAveugle } from './index-aveugle.ts';
+export { chargerCles, CleMaitre, DOSSIER_SECRETS, ErreurChargementCles } from './secrets.ts';
+export type { ClesMaitres, CodeErreurCles, SourcesCles } from './secrets.ts';

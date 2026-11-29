@@ -61,6 +61,29 @@ test('REQ-OPS-001/AC1 : les secrets Docker sont montés, jamais passés en varia
   compose('exec', '-T', 'backup', 'test', '-r', '/run/secrets/restic_password');
 });
 
+test('REQ-SEC-005/AC2 : la clé maître est montée en secret Docker pour app et worker, jamais en variable', { skip }, () => {
+  for (const service of ['app', 'worker']) {
+    compose('exec', '-T', service, 'test', '-r', '/run/secrets/quorum_kek');
+    const env = compose('exec', '-T', service, 'env');
+    assert.doesNotMatch(env, /^(QUORUM_)?KEK=/im, `${service} expose la clé maître en variable`);
+  }
+  compose('exec', '-T', 'postgres', 'test', '!', '-e', '/run/secrets/quorum_kek');
+});
+
+test('REQ-SEC-005/AC2 : app et worker refusent de démarrer si la clé est passée en variable d’environnement', { skip }, () => {
+  const fausseCle = 'ab'.repeat(32);
+  for (const service of ['app', 'worker']) {
+    const r = spawnSync(
+      'docker',
+      ['compose', 'run', '--rm', '--no-deps', '-T', '-e', `QUORUM_KEK=${fausseCle}`, service],
+      { cwd: root, encoding: 'utf8', timeout: 60_000 },
+    );
+    assert.equal(r.status, 1, `${service} a démarré malgré QUORUM_KEK : ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /ne peut pas démarrer.*QUORUM_KEK/);
+    assert.ok(!`${r.stdout}${r.stderr}`.includes(fausseCle), `${service} affiche la clé`);
+  }
+});
+
 test('REQ-OPS-001/AC1 : la sauvegarde initiale est faite dans un dépôt restic chiffré', { skip }, () => {
   const sortie = compose('exec', '-T', 'backup', 'restic', 'snapshots', '--json');
   const instantanes = JSON.parse(sortie);

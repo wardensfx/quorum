@@ -37,7 +37,8 @@ services:
       POSTGRES_USER: quorum
       POSTGRES_DB: quorum
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    secrets: [postgres_password]
+    # Clé maître (KEK) lue au démarrage dans /run/secrets/quorum_kek, jamais en variable (REQ-SEC-005).
+    secrets: [postgres_password, quorum_kek]
     depends_on:
       postgres:
         condition: service_healthy
@@ -51,7 +52,7 @@ services:
       POSTGRES_USER: quorum
       POSTGRES_DB: quorum
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    secrets: [postgres_password]
+    secrets: [postgres_password, quorum_kek]
     depends_on:
       postgres:
         condition: service_healthy
@@ -99,6 +100,8 @@ secrets:
     file: ./secrets/postgres_password
   restic_password:
     file: ./secrets/restic_password
+  quorum_kek:
+    file: ./secrets/quorum_kek
 
 volumes:
   caddy-data:
