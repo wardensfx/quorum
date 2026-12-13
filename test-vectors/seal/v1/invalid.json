@@ -1,0 +1,99 @@
+{
+  "spec": "docs/spec/seal-format.md (profil v1, release candidate)",
+  "generator": "tools/vectors/gen_seal_v1.py",
+  "object": "entr\u00e9es que canon v1 DOIT refuser (\u00a72)",
+  "cases": [
+    {
+      "name": "nombre non entier",
+      "input": 1.5
+    },
+    {
+      "name": "nombre non entier imbriqu\u00e9",
+      "input": {
+        "a": [
+          0.1
+        ]
+      }
+    },
+    {
+      "name": "entier au-del\u00e0 de 2^53\u22121",
+      "input": 9007199254740992
+    },
+    {
+      "name": "entier en de\u00e7\u00e0 de \u2212(2^53\u22121)",
+      "input": -9007199254740992
+    },
+    {
+      "name": "tr\u00e8s grand nombre",
+      "input": 1e+300
+    },
+    {
+      "name": "surrogate haut isol\u00e9",
+      "input": "a\ud800b"
+    },
+    {
+      "name": "surrogate bas isol\u00e9",
+      "input": "\udc00"
+    },
+    {
+      "name": "surrogate isol\u00e9 dans un nom de membre",
+      "input": {
+        "a\ud800": 1
+      }
+    },
+    {
+      "name": "cha\u00eene NFD",
+      "input": "He\u0301le\u0300ne"
+    },
+    {
+      "name": "cha\u00eene NFD imbriqu\u00e9e",
+      "input": {
+        "nom": [
+          "Ame\u0301lie"
+        ]
+      }
+    },
+    {
+      "name": "nom de membre en majuscule",
+      "input": {
+        "A": 1
+      }
+    },
+    {
+      "name": "nom de membre commen\u00e7ant par un chiffre",
+      "input": {
+        "1a": 1
+      }
+    },
+    {
+      "name": "nom de membre commen\u00e7ant par _",
+      "input": {
+        "_a": 1
+      }
+    },
+    {
+      "name": "nom de membre avec tiret",
+      "input": {
+        "a-b": 1
+      }
+    },
+    {
+      "name": "nom de membre non ASCII",
+      "input": {
+        "\u00e9": 1
+      }
+    },
+    {
+      "name": "nom de membre vide",
+      "input": {
+        "": 1
+      }
+    },
+    {
+      "name": "nom de membre de 64 caract\u00e8res",
+      "input": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1
+      }
+    }
+  ]
+}

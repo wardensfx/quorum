@@ -25,6 +25,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run archi
+      # Vecteurs de scellement : le générateur Python indépendant doit les reproduire à l'octet près.
+      - run: python3 tools/vectors/gen_seal_v1.py --check
       # Couverture bloquante : 100 % lignes/branches sur seal, crypto, rules ; 90 % / 85 % ailleurs.
       - run: npm test
       # Mutation bloquante sur seal, crypto, rules (score ≥ 85 %).
