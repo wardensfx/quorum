@@ -5,6 +5,11 @@
   "vulnerabilityAlerts": { "schedule": ["at any time"], "labels": ["sec"] },
   "semanticCommits": "enabled",
   "packageRules": [
-    { "matchUpdateTypes": ["minor", "patch"], "groupName": "dépendances mineures" }
+    { "matchUpdateTypes": ["minor", "patch"], "groupName": "dépendances mineures" },
+    {
+      "description": "typescript-eslint ne prend pas encore TS 7 en charge (lint en échec). Retirer quand il le fera.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    }
   ]
 }
