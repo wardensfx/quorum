@@ -4,7 +4,7 @@
 # Sauvegarde : pg_dump vers un dépôt restic chiffré (ADR-0001).
 FROM restic/restic:0.20.0 AS restic
 
-FROM postgres:17-alpine
+FROM postgres:19-alpine
 COPY --from=restic /usr/bin/restic /usr/local/bin/restic
 COPY backup.sh healthcheck.sh /usr/local/bin/
 RUN chmod 0755 /usr/local/bin/backup.sh /usr/local/bin/healthcheck.sh \
